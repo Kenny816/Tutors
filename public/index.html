@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TutorPro</title>
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+<div id="app">
+<main id="main-content">
+<div id="top-bar"><button id="back-btn" class="btn-icon" style="display:none;margin-right:10px" onclick="showPage('dashboard')"><i class="fas fa-arrow-left"></i></button><span id="page-title">TutorPro</span><span id="user-badge" style="margin-left:auto"></span><button id="logout-btn" class="btn-primary" style="background:transparent;border:1px solid #444"><i class="fas fa-sign-out-alt"></i> Logout</button></div>
+<!-- Login / Register -->
+<section id="page-login" class="page"><div class="card"><h2>Welcome back</h2><form id="login-form"><input type="email" id="login-email" placeholder="Email" required><input type="password" id="login-password" placeholder="Password" required><button type="submit" class="btn-primary">Login</button></form><div id="login-message"></div><p>Don't have an account? <a href="#" id="show-register">Register</a></p></div></section>
+<section id="page-register" class="page" style="display:none"><div class="card"><h2>Create an account</h2><form id="register-form"><input type="text" id="reg-name" placeholder="Full Name" required><input type="email" id="reg-email" placeholder="Email" required><input type="password" id="reg-password" placeholder="Password" required><select id="reg-role"><option value="student">Student</option><option value="tutor">Tutor</option></select><button type="submit" class="btn-primary">Register</button></form><div id="register-message"></div><p>Already registered? <a href="#" id="show-login">Login</a></p></div></section>
+<!-- Dashboard -->
+<section id="page-dashboard" class="page" style="display:none">
+<div class="card" id="profile-card"></div>
+<div class="welcome-banner"><h1>Welcome back, <span id="welcome-name"></span>!</h1><p><span id="dashboard-subtitle"></span></p></div>
+<div class="dashboard-nav" id="dashboard-nav"></div>
+<div class="stats-grid" id="stats-cards"></div>
+<div class="two-col"><div class="card"><h3>Upcoming Sessions</h3><div id="upcoming-sessions"></div></div><div class="card"><h3>Recent Activity</h3><div id="recent-activity"></div></div></div>
+<div class="card" id="recent-messages-card"><h3>Recent Messages</h3><div id="recent-messages"></div></div>
+<div class="quick-actions"></div>
+</section>
+<!-- All other pages (simplified but present) -->
+<section id="page-tutors" class="page" style="display:none"><h2>Find Tutors</h2><input type="text" id="tutor-search" placeholder="Search by name..."><div id="tutors-list" class="grid-list"></div></section>
+<section id="page-marketplace" class="page" style="display:none"><h2>Videos</h2><input type="text" id="video-search" placeholder="Search videos..."><h3>Trending</h3><div id="trending-videos" class="grid-list"></div><h3>Top Tutors</h3><div id="top-tutors-list" class="grid-list"></div><h3>Newest</h3><div id="newest-videos" class="grid-list"></div></section>
+<section id="page-courses" class="page" style="display:none"><h2>Courses</h2><input type="text" id="course-search" placeholder="Search courses..."><div id="courses-list" class="grid-list"></div><div id="course-detail" style="display:none" class="card"></div></section>
+<section id="page-library" class="page" style="display:none"><h2>My Library</h2><div id="library-list" class="grid-list"></div></section>
+<section id="page-mymaterials" class="page" style="display:none"><h2>My Materials</h2><button class="btn-primary" id="add-material-btn"><i class="fas fa-plus"></i> Add New</button><button class="btn-primary" id="manage-courses-btn"><i class="fas fa-graduation-cap"></i> Manage Courses</button><div id="my-materials-list"></div>
+<div id="material-form" style="display:none" class="card"><h3>Add / Edit Material</h3><input type="hidden" id="edit-material-id"><input type="text" id="mat-title" placeholder="Title" required><textarea id="mat-description" placeholder="Description"></textarea><select id="mat-type"><option value="video">Video</option><option value="book">Book</option><option value="pamphlet">Pamphlet</option></select><input type="number" id="mat-price" placeholder="Price" step="0.01" min="0"><input type="file" id="mat-file"><button class="btn-primary" id="save-material">Save</button><button class="btn-primary" id="cancel-material" style="background:#333">Cancel</button></div></section>
+<section id="page-mycourses" class="page" style="display:none"><h2>My Courses</h2><button class="btn-primary" id="create-course-btn"><i class="fas fa-plus"></i> Create Course</button><div id="my-courses-list"></div>
+<div id="course-form" style="display:none" class="card"><h3>Course Info</h3><input type="hidden" id="edit-course-id"><input type="text" id="course-title" placeholder="Title" required><textarea id="course-description" placeholder="Description"></textarea><input type="number" id="course-price" placeholder="Price" step="0.01" min="0"><button class="btn-primary" id="save-course">Save</button><button class="btn-primary" id="cancel-course" style="background:#333">Cancel</button></div>
+<div id="lessons-editor" style="display:none" class="card"><h3>Lessons</h3><button id="add-lesson-btn" class="btn-primary" onclick="openLessonForm()"><i class="fas fa-plus"></i> Add Lesson</button><div id="lessons-list"></div>
+<div id="lesson-form" style="display:none"><input type="hidden" id="edit-lesson-id"><input type="text" id="lesson-title" placeholder="Lesson title" required><textarea id="lesson-description" placeholder="Description"></textarea><select id="lesson-material"><option value="">-- Link Material --</option></select><button class="btn-primary" id="save-lesson">Save</button><button class="btn-primary" id="cancel-lesson" style="background:#333">Cancel</button></div></div></section>
+<section id="page-sales" class="page" style="display:none"><h2>Sales</h2><div id="sales-list"></div></section>
+<section id="page-sessions" class="page" style="display:none"><h2>My Sessions</h2><form id="schedule-form"><select id="schedule-tutor" required><option value="">-- Select Tutor --</option></select><input type="date" id="schedule-date" required><input type="time" id="schedule-time" required><button type="submit" class="btn-primary">Book Session</button></form><div id="schedule-message"></div><hr><div id="my-sessions"></div></section>
+<section id="page-classes" class="page" style="display:none"><h2>Classes</h2><input type="text" id="class-search" placeholder="Search classes..."><div id="classes-list" class="grid-list"></div><div id="class-detail" style="display:none" class="card"></div>
+<div id="create-class-form" style="display:none" class="card"><h3>Create a Class</h3><input type="text" id="class-title" placeholder="Title" required><textarea id="class-description" placeholder="Description"></textarea><input type="number" id="class-price" placeholder="Price"><input type="datetime-local" id="class-scheduled" required><input type="number" id="class-duration" placeholder="Duration (min)" value="60"><input type="number" id="class-max-students" placeholder="Max students" value="10"><button class="btn-primary" id="create-class-btn">Create</button></div></section>
+<section id="page-live" class="page" style="display:none"><h2>Live Sessions</h2><div id="live-sessions-list" class="grid-list"></div>
+<div id="create-live-form" style="display:none" class="card"><h3>Schedule Live Session</h3><input type="text" id="live-title" placeholder="Title" required><textarea id="live-description" placeholder="Description"></textarea><input type="number" id="live-price" placeholder="Price"><input type="datetime-local" id="live-scheduled" required><input type="number" id="live-duration" placeholder="Duration (min)" value="60"><button class="btn-primary" id="create-live-btn">Create</button></div></section>
+<section id="page-video-call" class="page" style="display:none"><h2>Video Call</h2><div class="card"><input type="text" id="room-input" placeholder="Room ID"><button class="btn-primary" id="join-room-btn">Join</button></div><div id="video-container" style="display:none"><video id="local-video" autoplay muted></video><video id="remote-video" autoplay></video><button id="mute-btn" onclick="toggleMute()">Mute</button><button id="video-off-btn" onclick="toggleVideo()">Stop Video</button><button id="hangup-btn">Hang Up</button></div></section>
+<section id="page-chat" class="page" style="display:none"><h2>Messages</h2><div class="chat-container"><div id="chat-box"></div><div class="chat-input-area"><input type="text" id="chat-input" placeholder="Type a message..."><button id="chat-send"><i class="fas fa-paper-plane"></i></button></div></div></section>
+<section id="page-profile" class="page" style="display:none"><h2>Profile</h2><div class="card" id="profile-info"></div></section>
+<section id="page-subscription" class="page" style="display:none"><h2>Subscription</h2><div class="card" id="subscription-info"></div></section>
+<section id="page-tutor-profile" class="page" style="display:none"><div id="tutor-profile-content"></div></section>
+</main>
+</div>
+<script src="/socket.io/socket.io.js"></script>
+<script src="/app.js?v=2"></script>
+</body>
+</html>
